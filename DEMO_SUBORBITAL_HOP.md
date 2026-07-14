@@ -105,7 +105,7 @@ Simulation ends when **any** of:
 
 ## Vehicle Sizing (Placeholder)
 
-Exact numbers TBD in `configs/sounding_rocket.yaml`. Rough targets for a small sounding rocket:
+Exact numbers in `configs/suborbital_hop.yaml`. Rough targets for a small sounding rocket:
 
 | Property | Target |
 |----------|--------|
@@ -121,8 +121,7 @@ Exact numbers TBD in `configs/sounding_rocket.yaml`. Rough targets for a small s
 
 ```
 configs/
-├── sounding_rocket.yaml      # vehicle: mass, inertia, aero refs, propulsion
-└── suborbital_hop.yaml       # mission: phase timings, kickover angles, launch site
+└── suborbital_hop.yaml   # vehicle + mission + launch + simulation
 ```
 
 ---

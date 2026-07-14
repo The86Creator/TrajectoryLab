@@ -86,47 +86,47 @@ Vehicle-specific data and guidance strategies.
 This plan sequences work so each phase produces testable, runnable milestones before layering complexity.
 
 ### Phase 0 — Project Scaffolding
-- [ ] Initialize Python package layout: `core/`, `models/`, `models/guidance/`, `data/`, `tests/`
-- [ ] Add `pyproject.toml` with dependencies: `numpy`, `scipy`, `poliastro` (guidance only), `pytest`
-- [ ] Add `.gitignore` for Python artifacts, virtual environments, and CSV output
-- [ ] Define coding conventions: type hints, SI units, ECEF or ECI frame documented in `core/state.py`
+- [x] Initialize Python package layout: `core/`, `models/`, `models/guidance/`, `data/`, `tests/`
+- [x] Add `pyproject.toml` with dependencies: `numpy`, `scipy`, `poliastro` (guidance only), `pytest`
+- [x] Add `.gitignore` for Python artifacts, virtual environments, and CSV output
+- [x] Define coding conventions: type hints, SI units, ECEF or ECI frame documented in `core/state.py`
 
 ### Phase 1 — State & Integration Foundation
-- [ ] Implement `core/state.py`: `State` dataclass (position, velocity, quaternion, angular velocity), quaternion normalization and rotation helpers
-- [ ] Implement `core/integrator.py`: fixed-timestep RK4 with derivative callback interface
-- [ ] Unit tests: quaternion math, energy conservation on free-fall (no drag)
+- [x] Implement `core/state.py`: `State` dataclass (position, velocity, quaternion, angular velocity), quaternion normalization and rotation helpers
+- [x] Implement `core/integrator.py`: fixed-timestep RK4 with derivative callback interface
+- [x] Unit tests: quaternion math, energy conservation on free-fall (no drag)
 
 ### Phase 2 — Environment Models
-- [ ] Implement `core/environment.py`: WGS-84 constants, point-mass gravity, optional J2 perturbation
-- [ ] Add simple atmosphere model (e.g. exponential or US Standard Atmosphere table)
-- [ ] Validation tests: compare gravity magnitude vs. altitude; J2 effect direction sanity check
+- [x] Implement `core/environment.py`: WGS-84 constants, point-mass gravity, optional J2 perturbation
+- [x] Add simple atmosphere model (e.g. exponential or US Standard Atmosphere table)
+- [x] Validation tests: compare gravity magnitude vs. altitude; J2 effect direction sanity check
 
 ### Phase 3 — Dynamics Engine
-- [ ] Implement `core/dynamics.py`: rigid-body EOMs, force/moment accumulation interface
-- [ ] Support aerodynamic forces from vehicle-supplied coefficients (alpha, beta, Mach)
-- [ ] Support thrust and gimbal moments from vehicle propulsion model
-- [ ] Integration test: ballistic arc with known analytical approximations
+- [x] Implement `core/dynamics.py`: rigid-body EOMs, force/moment accumulation interface
+- [x] Support aerodynamic forces from vehicle-supplied coefficients (alpha, beta, Mach)
+- [x] Support thrust and gimbal moments from vehicle propulsion model
+- [x] Integration test: ballistic arc with known analytical approximations
 
 ### Phase 4 — Vehicle Model
-- [ ] Implement `models/vehicle.py`: mass properties (including propellant burn), inertia tensor, aero model, engine thrust curve
-- [ ] Define a reference vehicle config in `configs/sounding_rocket.yaml`
-- [ ] Tests: mass decreases with burn; thrust aligns with body axis
+- [x] Implement `models/vehicle.py`: mass properties (including propellant burn), inertia tensor, aero model, engine thrust curve
+- [x] Define a reference vehicle config in `configs/suborbital_hop.yaml`
+- [x] Tests: mass decreases with burn; thrust aligns with body axis
 
 ### Phase 5 — Navigation & Control
-- [ ] Implement `core/navigation.py`: `GuidanceInterface` abstract base class
-- [ ] Implement autopilot: attitude rate loops, PID moment controller, actuator limits
-- [ ] Add a simple guidance stub (`models/guidance/gravity_turn.py` or `hold_attitude.py`) for closed-loop testing
-- [ ] Tests: step response of autopilot; interface contract for guidance strategies
+- [x] Implement `core/navigation.py`: `GuidanceInterface` abstract base class
+- [x] Implement autopilot: attitude rate loops, PID moment controller, actuator limits
+- [x] Add a simple guidance stub (`models/guidance/gravity_turn.py` or `hold_attitude.py`) for closed-loop testing
+- [x] Tests: step response of autopilot; interface contract for guidance strategies
 
 ### Phase 6 — Simulator Loop
-- [ ] Implement `core/simulator.py`: wire Vehicle + Guidance + Dynamics + Environment + Integrator
-- [ ] Configurable timestep, duration, and initial conditions
-- [ ] End-to-end test: short suborbital hop with logging enabled
+- [x] Implement `core/simulator.py`: wire Vehicle + Guidance + Dynamics + Environment + Integrator
+- [x] Configurable timestep, duration, and initial conditions
+- [x] End-to-end test: short suborbital hop with logging enabled
 
 ### Phase 7 — Data Logger & Godot Output
-- [ ] Implement `data/logger.py`: CSV schema per **Logger Output** section below
-- [ ] Document CSV column spec for Godot importer
-- [ ] Smoke test: run simulation, verify CSV parses and columns are consistent
+- [x] Implement `data/logger.py`: CSV schema per **Logger Output** section below
+- [x] Document CSV column spec for Godot importer — see [docs/CSV_COLUMNS.md](docs/CSV_COLUMNS.md)
+- [x] Smoke test: run simulation, verify CSV parses and columns are consistent
 
 ### Phase 8 — Advanced Guidance (Poliastro)
 - [ ] Implement Lambert targeting guidance in `models/guidance/lambert_target.py` using poliastro internally
@@ -136,7 +136,7 @@ This plan sequences work so each phase produces testable, runnable milestones be
 ### Phase 9 — Test Suite & CI
 - [ ] Expand `tests/` with regression cases (known trajectory snapshots)
 - [ ] Add GitHub Actions workflow: lint + pytest on push
-- [ ] README with quickstart, architecture link, and example run command
+- [x] README with quickstart, architecture link, and example run command
 
 ### Suggested Directory Tree (Target)
 
@@ -145,10 +145,17 @@ TrajectoryLab/
 ├── ARCHITECTURE.md
 ├── DEMO_SUBORBITAL_HOP.md
 ├── configs/
-│   ├── sounding_rocket.yaml
 │   └── suborbital_hop.yaml
 ├── pyproject.toml
 ├── README.md
+├── analysis/
+│   ├── __init__.py
+│   └── plotter.py
+├── docs/
+│   ├── README.md
+│   ├── USER_GUIDE.md
+│   ├── BACKEND.md
+│   └── CSV_COLUMNS.md
 ├── core/
 │   ├── __init__.py
 │   ├── state.py
@@ -160,8 +167,13 @@ TrajectoryLab/
 ├── models/
 │   ├── __init__.py
 │   ├── vehicle.py
+│   ├── aero/
+│   │   └── analytical_coeffs.py
+│   ├── propulsion/
+│   │   └── solid_motor.py
 │   └── guidance/
 │       ├── __init__.py
+│       ├── hold_attitude.py
 │       ├── gravity_turn.py
 │       ├── pitch_kickover.py
 │       ├── roll_program.py
@@ -170,10 +182,13 @@ TrajectoryLab/
 ├── data/
 │   ├── __init__.py
 │   └── logger.py
+├── output/
 └── tests/
     ├── test_state.py
     ├── test_integrator.py
     ├── test_environment.py
+    ├── test_dynamics.py
+    ├── test_navigation.py
     └── test_simulator.py
 ```
 
@@ -184,7 +199,7 @@ TrajectoryLab/
 | Integration method | RK4, fixed timestep | Predictable, sufficient for 6DOF; easy to debug |
 | Internal dynamics frame | ECI | Natural for J2, orbital guidance, and poliastro |
 | Godot export frame | **ECEF primary** (+ ECI logged) | ECEF maps directly to Earth-fixed Godot scenes; ECI kept for analysis |
-| Vehicle config format | **YAML** | Clean human-editable inputs for mass, geometry, mission timing |
+| Vehicle config format | **YAML** | Single config file per run: vehicle + mission + simulation |
 | Complex subsystems | Python code + YAML refs | Aero/propulsion models that don't fit YAML stay in `models/`; YAML points to them |
 | Aero model (v1) | **Analytical coefficients** | No lookup-table data generation required; upgrade path to tables later |
 | First demo mission | **Suborbital hop** | See [DEMO_SUBORBITAL_HOP.md](DEMO_SUBORBITAL_HOP.md) |
@@ -206,7 +221,7 @@ Simulation runs internally in **ECI**. The logger exports **both ECEF and ECI** 
 | ECI | `pos_eci_x/y/z` | `vel_eci_x/y/z` | `quat_eci_w/x/y/z` |
 | Local NED | `pos_ned_n/e/d` | `vel_ned_n/e/d` | `euler_ned_roll/pitch/yaw` |
 
-**Proposed CSV column list (v1):**
+**Implemented CSV column list (v1):** see [docs/CSV_COLUMNS.md](docs/CSV_COLUMNS.md) for the full per-column reference. Summary:
 
 | Group | Columns |
 |-------|---------|
@@ -215,7 +230,7 @@ Simulation runs internally in **ECI**. The logger exports **both ECEF and ECI** 
 | ECI kinematics | `pos_eci_x`, `pos_eci_y`, `pos_eci_z`, `vel_eci_x`, `vel_eci_y`, `vel_eci_z` |
 | Attitude | `quat_w`, `quat_x`, `quat_y`, `quat_z` (body→ECI), `euler_roll`, `euler_pitch`, `euler_yaw` |
 | Angular rates | `omega_x`, `omega_y`, `omega_z` (body frame, rad/s) |
-| Local environment | `altitude_m`, `lat_deg`, `lon_deg`, `mach`, `q_bar_pa`, `alpha_deg`, `beta_deg` |
+| Local environment | `altitude_m`, `lat_deg`, `lon_deg`, `ground_range_m`, `mach`, `q_bar_pa`, `alpha_deg`, `beta_deg` |
 | Mass & propulsion | `mass_kg`, `thrust_n`, `thrust_mdot_kg_s` |
 | Control | `fin_pitch_deg`, `fin_yaw_deg`, `gimbal_pitch_deg`, `gimbal_yaw_deg` |
 | Guidance | `guidance_phase`, `cmd_pitch_deg`, `cmd_yaw_deg`, `cmd_roll_deg` |
@@ -245,7 +260,7 @@ For the suborbital hop demo, treat these as diagnostic (expected apogee, eccentr
 YAML holds clean numeric inputs and references:
 
 ```yaml
-# configs/sounding_rocket.yaml (sketch)
+# configs/suborbital_hop.yaml (sketch)
 vehicle:
   name: sounding_rocket_v1
   dry_mass_kg: 75.0

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectorylab"
+version = "0.1.0"
+description = "Modular 6DOF rocket simulator for orbital and suborbital trajectories"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "PyYAML>=6.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+guidance = ["poliastro>=0.17"]
+
+[project.scripts]
+trajectorylab = "core.simulator:main"
+trajectorylab-plot = "analysis.plotter:main"
+
+[tool.setuptools.packages.find]
+include = ["core*", "models*", "data*", "analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

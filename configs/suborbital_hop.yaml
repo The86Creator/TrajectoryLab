@@ -1,0 +1,51 @@
+# Suborbital hop — vehicle, mission, launch site, and simulation settings
+
+vehicle:
+  name: sounding_rocket_v1
+  dry_mass_kg: 75.0
+  propellant_mass_kg: 120.0
+  inertia_dry: [80.0, 80.0, 2.0]  # Ixx, Iyy, Izz [kg·m²]
+  body_diameter_m: 0.30
+  body_length_m: 5.0
+  cg_offset_m: 2.5
+
+propulsion:
+  model: models.propulsion.solid_motor
+  thrust_n: 9000.0
+  burn_time_s: 45.0
+  isp_s: 220.0
+  thrust_offset_body: [0.0, 0.0, -2.0]
+
+aero:
+  model: models.aero.analytical_coeffs
+  Cd0: 0.35
+  Cd_alpha: 0.05
+  Cl_alpha: 2.5
+  Cm_alpha: -1.2
+  Cn_beta: -1.2
+  Cl_p: -0.5
+  Cm_q: -2.0
+  Cn_r: -2.0
+  ref_area_m2: 0.0707
+  ref_length_m: 5.0
+
+mission:
+  t_roll: 3.0
+  t_kickover: 5.0
+  kickover_duration: 5.0
+  kickover_target_pitch_deg: 30.0
+  launch_azimuth_deg: 90.0
+  target_roll_deg: 0.0
+
+launch:
+  lat_deg: 28.5
+  lon_deg: -80.6
+  alt_m: 0.0
+  azimuth_deg: 90.0
+
+simulation:
+  dt: 0.02
+  max_time_s: 600.0
+  log_every: 5
+  use_j2: true
+  output_csv: output/suborbital_hop.csv
